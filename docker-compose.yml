@@ -1,0 +1,15 @@
+# Local MongoDB for development.
+# Start:  docker compose up -d
+# Then in backend/.env:  MONGODB_URI=mongodb://localhost:27017/sportsradar
+services:
+  mongo:
+    image: mongo:7
+    container_name: sportsradar-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

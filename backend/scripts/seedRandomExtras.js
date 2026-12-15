@@ -1,7 +1,5 @@
 // backend/scripts/seedRandomExtras.js
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
-
+require('dotenv').config();
 const axios    = require('axios');
 const mongoose = require('mongoose');
 const VenueExtra = require('../models/VenueExtra');
@@ -40,7 +38,7 @@ async function searchNearby(lat,lng,radius,keyword) {
 
 function fakeDetails() {
   const surfaces = ['madeira','betão','relva sintética','terra batida','vinil','acrílico'];
-  const price = rnd(5, 25) * 1;
+  const price = rnd(5, 25) * 1; // €5..€25
   return {
     hasLockerRoom:   rndBool(0.6),
     hasShowers:      rndBool(0.55),
@@ -49,11 +47,14 @@ function fakeDetails() {
     indoor:          rndBool(0.45),
     parking:         rndBool(0.5),
     equipmentRental: rndBool(0.4),
+
     surface:         rndPick(surfaces),
     lengthMeters:    rnd(18, 110),
     widthMeters:     rnd(9, 70),
+
     pricePerHour:    price,
     currency:        'EUR',
+
     openingHours:    'Seg–Dom 08:00–23:00',
     contact: {
       phone:   `+351 9${rnd(10,99)} ${rnd(100,999)} ${rnd(100,999)}`,
@@ -68,17 +69,18 @@ function fakeDetails() {
   if (!MONGODB_URI) { console.error('MONGODB_URI em falta'); process.exit(1); }
   if (!GOOGLE_PLACES_KEY) { console.error('GOOGLE_PLACES_KEY em falta'); process.exit(1); }
 
-  await mongoose.connect(MONGODB_URI, { dbName: 'sportRadarDB' }); // <-- força BD
-  console.log('✅ Mongo ligado | DB =', mongoose.connection.name);
+  await mongoose.connect(MONGODB_URI);
+  console.log('✅ Mongo ligado');
 
-  const bag = new Map();
+  // junta place_ids de várias cidades
+  const bag = new Map(); // place_id -> true
   for (const city of CITIES) {
     for (const kw of KEYWORDS) {
       try {
         const res = await searchNearby(city.lat, city.lng, city.radius, kw);
         res.forEach(r => r?.place_id && bag.set(r.place_id, true));
         console.log(`📍 ${city.name} / ${kw}: total provisório = ${bag.size}`);
-        if (bag.size >= TARGET_TOTAL * 1.3) break;
+        if (bag.size >= TARGET_TOTAL * 1.3) break; // chega
       } catch(e) {
         console.warn('Falhou', city.name, kw, e.message);
       }
@@ -100,7 +102,6 @@ function fakeDetails() {
     if (done % 20 === 0) console.log(`  … ${done}/${allIds.length}`);
   }
 
-  const count = await mongoose.connection.collection('venueextras').countDocuments();
-  console.log(`✅ Seed concluído: ${done} upserts. Total na coleção: ${count}`);
+  console.log(`✅ Seed concluído: ${done} documentos em venueextras.`);
   process.exit(0);
 })();
