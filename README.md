@@ -1,6 +1,6 @@
 <div align="center">
 
-#SportsRadar
+# SportsRadar
 
 **Find nearby sports facilities and book a slot — from one mobile app.**
 
