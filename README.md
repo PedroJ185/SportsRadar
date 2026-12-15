@@ -347,4 +347,4 @@ See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). Highlights: Stripe w
 
 SportsRadar was developed as the **Final Project (Projeto Final) of the Bachelor's Degree in Computer Engineering** at the **Polytechnic University of Bragança (IPB)**, by **Pedro** and **Rui Rafael**, between **September 2024 and September 2025**. The project covers the full lifecycle of a mobile product: requirements, API design, data modelling, authentication, third-party integrations (maps, payments, notifications), testing and documentation.
 
-The version originally delivered in 2025 is preserved under the tag [`v1.0-academic`](../../tree/v1.0-academic); the current `main` is the refined portfolio version (tests, CI, security hardening, documentation).
+The version originally delivered in 2025 is preserved on the branch [`v1.0-academic`](../../tree/v1.0-academic); the current `main` is the refined portfolio version (tests, CI, security hardening, documentation).
