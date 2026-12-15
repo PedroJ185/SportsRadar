@@ -24,13 +24,13 @@ SportsRadar is a full-stack mobile application for **discovering nearby sports f
 
 ## Highlights
 
-- 📱 **Full-stack product** — React Native (Expo) mobile app + Node.js/Express REST API + MongoDB, built end to end.
-- 🔐 **Secure auth** — JWT sessions, bcrypt password hashing, Helmet, CORS allow-list, rate limiting, input validation.
-- 💳 **Real payments flow** — Stripe PaymentSheet with server-side PaymentIntent verification before a booking is confirmed.
-- 🗺️ **Location-aware discovery** — map + Google Places results merged with the app's own venues, sorted by distance.
-- 🧠 **Business rules in the backend** — no double-booking (unique partial index on venue/date/time), 24-hour cancellation policy.
-- ✅ **Tested & automated** — Jest + Supertest with an in-memory MongoDB, GitHub Actions CI on every push.
-- 📚 **Documented** — architecture, API reference, test report and known limitations in [`docs/`](docs/).
+-  **Full-stack product** — React Native (Expo) mobile app + Node.js/Express REST API + MongoDB, built end to end.
+-  **Secure auth** — JWT sessions, bcrypt password hashing, Helmet, CORS allow-list, rate limiting, input validation.
+-  **Real payments flow** — Stripe PaymentSheet with server-side PaymentIntent verification before a booking is confirmed.
+-  **Location-aware discovery** — map + Google Places results merged with the app's own venues, sorted by distance.
+-  **Business rules in the backend** — no double-booking (unique partial index on venue/date/time), 24-hour cancellation policy.
+-  **Tested & automated** — Jest + Supertest with an in-memory MongoDB, GitHub Actions CI on every push.
+-  **Documented** — architecture, API reference, test report and known limitations in [`docs/`](docs/).
 
 ---
 
